@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unlox Blog — REST API & Editorial Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">U</div>
+        <div>
+          <span class="brand-title">Unlox Blog</span>
+          <span class="brand-sub">Week 06 • RESTful CRUD Website</span>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Primary Navigation">
+        <button class="nav-tab active" data-view="blog" id="tabBlog">Articles</button>
+        <button class="nav-tab" data-view="api" id="tabApi">API Explorer</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <span class="status-pill" id="serverStatus" title="Backend health status">
+          <span class="status-dot"></span>
+          <span id="serverStatusText">Connecting...</span>
+        </span>
+        <button class="btn btn-primary" id="openCreateBtn">+ Write Post</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Blog Feed View -->
+    <section id="blogView" class="view active">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Node.js + Express.js REST API</p>
+          <h1>Publish, explore, and manage stories in real time.</h1>
+          <p class="hero-desc">
+            Every article below is powered directly by the Express CRUD endpoints
+            (<code>/posts</code>) with JSON file persistence, input validation, search, filtering, and pagination.
+          </p>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-card">
+            <span class="stat-label">Total Posts</span>
+            <strong class="stat-value" id="statTotalPosts">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Categories</span>
+            <strong class="stat-value" id="statTotalCategories">0</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter & Search Controls -->
+      <div class="controls-bar">
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Search by title, author, category, or content..."
+            aria-label="Search blog posts"
+          />
+        </div>
+
+        <div class="sort-wrap">
+          <label for="sortSelect" class="sr-only">Sort posts</label>
+          <select id="sortSelect" aria-label="Sort posts">
+            <option value="newest">Newest First</option>
+            <option value="oldest">Oldest First</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="category-chips" id="categoryChips" role="group" aria-label="Filter by category"></div>
+
+      <!-- Posts Grid -->
+      <div id="postsGrid" class="posts-grid" aria-live="polite"></div>
+
+      <!-- Pagination -->
+      <div id="paginationBar" class="pagination-bar hidden">
+        <button class="btn btn-secondary" id="prevPageBtn">← Previous</button>
+        <span class="pagination-info" id="paginationInfo">Page 1 of 1</span>
+        <button class="btn btn-secondary" id="nextPageBtn">Next →</button>
+      </div>
+    </section>
+
+    <!-- API Explorer View -->
+    <section id="apiView" class="view">
+      <div class="api-header">
+        <div>
+          <p class="eyebrow">Interactive REST Console</p>
+          <h2>Test all CRUD endpoints directly in your browser</h2>
+          <p class="hero-desc">
+            Inspect live HTTP status codes, JSON responses, and OpenAPI schema
+            (<a href="/api-docs.json" target="_blank" rel="noopener">GET /api-docs.json</a>).
+          </p>
+        </div>
+      </div>
+
+      <div class="api-layout">
+        <div class="api-endpoints">
+          <h3>Available Endpoints</h3>
+          <button class="endpoint-item active" data-method="GET" data-path="/posts">
+            <span class="method-badge method-get">GET</span>
+            <span>/posts</span>
+          </button>
+          <button class="endpoint-item" data-method="GET" data-path="/posts/1">
+            <span class="method-badge method-get">GET</span>
+            <span>/posts/:id</span>
+          </button>
+          <button class="endpoint-item" data-method="POST" data-path="/posts">
+            <span class="method-badge method-post">POST</span>
+            <span>/posts</span>
+          </button>
+          <button class="endpoint-item" data-method="PUT" data-path="/posts/1">
+            <span class="method-badge method-put">PUT</span>
+            <span>/posts/:id</span>
+          </button>
+          <button class="endpoint-item" data-method="DELETE" data-path="/posts/1">
+            <span class="method-badge method-delete">DELETE</span>
+            <span>/posts/:id</span>
+          </button>
+        </div>
+
+        <div class="api-runner">
+          <div class="runner-bar">
+            <select id="apiMethod" aria-label="HTTP Method">
+              <option value="GET">GET</option>
+              <option value="POST">POST</option>
+              <option value="PUT">PUT</option>
+              <option value="DELETE">DELETE</option>
+            </select>
+            <input type="text" id="apiPath" value="/posts" aria-label="Request path" />
+            <button class="btn btn-primary" id="sendApiBtn">Send Request</button>
+          </div>
+
+          <div id="apiBodyGroup" class="hidden">
+            <label for="apiRequestBody" class="field-label">JSON Request Body</label>
+            <textarea id="apiRequestBody" rows="7" spellcheck="false"></textarea>
+          </div>
+
+          <div class="api-response-head">
+            <span class="field-label">Response</span>
+            <div class="response-meta">
+              <span id="apiStatusBadge" class="status-code-badge hidden">200 OK</span>
+              <span id="apiLatency" class="latency-text"></span>
+            </div>
+          </div>
+          <pre id="apiResponseOutput" class="code-output">Click "Send Request" to inspect the live JSON response.</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Read Single Post Modal -->
+  <div class="modal-backdrop hidden" id="readModal" role="dialog" aria-modal="true" aria-labelledby="readTitle">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <div class="modal-badges">
+          <span class="badge" id="readCategory"></span>
+          <span class="id-tag" id="readId"></span>
+        </div>
+        <button class="icon-btn" id="closeReadModal" aria-label="Close article">✕</button>
+      </div>
+      <article class="article-full">
+        <h2 id="readTitle"></h2>
+        <div class="article-meta" id="readMeta"></div>
+        <div class="article-body" id="readContent"></div>
+      </article>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="readEditBtn">Edit Post</button>
+        <button class="btn btn-danger" id="readDeleteBtn">Delete Post</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Create / Edit Post Modal -->
+  <div class="modal-backdrop hidden" id="formModal" role="dialog" aria-modal="true" aria-labelledby="formModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="formModalTitle">Write New Blog Post</h2>
+        <button class="icon-btn" id="closeFormModal" aria-label="Close form">✕</button>
+      </div>
+      <form id="postForm" novalidate>
+        <input type="hidden" id="editingPostId" />
+        <div id="formErrorBox" class="error-box hidden" role="alert"></div>
+
+        <div class="form-group">
+          <label for="postTitle">Title <span class="req">*</span></label>
+          <input type="text" id="postTitle" name="title" placeholder="e.g., Building Scalable Express Middleware" required />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="postAuthor">Author Name <span class="req">*</span></label>
+            <input type="text" id="postAuthor" name="author" placeholder="e.g., Aarav Sharma" required />
+          </div>
+          <div class="form-group">
+            <label for="postCategory">Category <span class="req">*</span></label>
+            <input type="text" id="postCategory" name="category" list="categorySuggestions" placeholder="e.g., Backend" required />
+            <datalist id="categorySuggestions">
+              <option value="Backend"></option>
+              <option value="Node.js"></option>
+              <option value="API Testing"></option>
+              <option value="Architecture"></option>
+              <option value="Web Development"></option>
+            </datalist>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="postContent">Content <span class="req">*</span></label>
+          <textarea id="postContent" name="content" rows="7" placeholder="Write your blog post content (minimum 10 characters)..." required></textarea>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="cancelFormBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="submitFormBtn">Publish Post</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div class="modal-backdrop hidden" id="deleteModal" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h2 id="deleteModalTitle">Delete Blog Post?</h2>
+        <button class="icon-btn" id="closeDeleteModal" aria-label="Close dialog">✕</button>
+      </div>
+      <p class="delete-msg">
+        Are you sure you want to permanently delete <strong id="deletePostTitle"></strong>?
+        This action sends <code>DELETE /posts/<span id="deletePostId"></span></code>.
+      </p>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="cancelDeleteBtn">Cancel</button>
+        <button class="btn btn-danger" id="confirmDeleteBtn">Delete Permanently</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

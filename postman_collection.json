@@ -1,0 +1,101 @@
+{
+  "info": {
+    "name": "Unlox Week 06 - Blog REST API",
+    "description": "CRUD operations for the Node.js & Express.js Blog REST API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    }
+  ],
+  "item": [
+    {
+      "name": "Get All Blog Posts",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/posts"
+      }
+    },
+    {
+      "name": "Search & Paginate Blog Posts",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/posts?search=Express&category=Backend&page=1&limit=5"
+      }
+    },
+    {
+      "name": "Get Single Blog Post by ID",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/posts/1"
+      }
+    },
+    {
+      "name": "Create Blog Post",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Mastering Express Middleware\",\n  \"content\": \"Middleware functions execute sequentially and help separate logging, validation, and error handling.\",\n  \"author\": \"Kabir Mehta\",\n  \"category\": \"Backend\"\n}"
+        },
+        "url": "{{baseUrl}}/posts"
+      }
+    },
+    {
+      "name": "Update Blog Post",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Mastering Express Middleware (2nd Edition)\",\n  \"category\": \"Node.js\"\n}"
+        },
+        "url": "{{baseUrl}}/posts/1"
+      }
+    },
+    {
+      "name": "Delete Blog Post",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/posts/1"
+      }
+    },
+    {
+      "name": "Validation Error Test (400 Bad Request)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Hi\"\n}"
+        },
+        "url": "{{baseUrl}}/posts"
+      }
+    },
+    {
+      "name": "Not Found Test (404 Not Found)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/posts/99999"
+      }
+    }
+  ]
+}

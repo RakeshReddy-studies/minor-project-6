@@ -1,0 +1,38 @@
+[
+  {
+    "id": "1",
+    "title": "Designing Clean RESTful APIs with Express.js",
+    "content": "RESTful API design centers around treating entities as resources and using standard HTTP methods—GET, POST, PUT, and DELETE—to operate on them predictably. When building with Express.js, separating routes, controllers, middleware, and data access layers keeps your codebase modular and easy to maintain.\n\nAlways pair every response with an accurate HTTP status code: 200 for successful reads and updates, 201 when creating a new resource, 400 when client input fails validation, and 404 when a requested resource does not exist.",
+    "author": "Aarav Sharma",
+    "category": "Backend",
+    "createdAt": "2026-12-01T09:30:00.000Z",
+    "updatedAt": "2026-12-01T09:30:00.000Z"
+  },
+  {
+    "id": "2",
+    "title": "Understanding Express Middleware Pipeline",
+    "content": "Middleware functions sit between an incoming HTTP request and your final route handler. Each middleware has access to the request object, the response object, and the next function in the pipeline.\n\nCommon uses include parsing JSON request bodies with express.json(), logging method and URL details for debugging, validating payloads before they reach controllers, and catching unhandled errors in one centralized error-handling middleware.",
+    "author": "Priya Nair",
+    "category": "Node.js",
+    "createdAt": "2026-12-03T14:15:00.000Z",
+    "updatedAt": "2026-12-03T14:15:00.000Z"
+  },
+  {
+    "id": "3",
+    "title": "Testing CRUD Endpoints with Postman and Thunder Client",
+    "content": "Before shipping an API, verify every endpoint across both happy paths and edge cases. Create a collection covering POST /posts, GET /posts, GET /posts/:id, PUT /posts/:id, and DELETE /posts/:id.\n\nTest missing required fields to confirm 400 validation errors, query non-existent IDs to verify 404 responses, and inspect JSON response bodies to ensure consistent structure across every route.",
+    "author": "Rohan Verma",
+    "category": "API Testing",
+    "createdAt": "2026-12-05T11:00:00.000Z",
+    "updatedAt": "2026-12-05T11:00:00.000Z"
+  },
+  {
+    "id": "4",
+    "title": "JSON File Persistence vs In-Memory Storage in Node.js",
+    "content": "In-memory arrays are ideal for rapid prototyping because reads and writes are instantaneous, yet all state disappears whenever the server restarts. Persisting data to a local JSON file via Node's fs/promises module bridges that gap without external database setup.\n\nBy wrapping file reads and serialized writes inside a dedicated model module, you can later swap JSON storage for MongoDB or PostgreSQL without touching your route or controller logic.",
+    "author": "Sneha Kulkarni",
+    "category": "Architecture",
+    "createdAt": "2026-12-06T16:45:00.000Z",
+    "updatedAt": "2026-12-06T16:45:00.000Z"
+  }
+]
